@@ -33,10 +33,23 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+}
+
+html[lang="te"] body {
+  line-height: 1.55;
+}
+
+html[lang="te"] .nav-link {
+  font-size: 14.5px;
+}
+
+html[lang="te"] .category-label {
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 
 /* ========== Section 1: Company Header ========== */
@@ -295,7 +308,7 @@ body {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
 }
 
 .nav-item {
@@ -379,13 +392,66 @@ body {
   color: var(--brand-orange);
 }
 
+/* Language Switch + Search Bar Wrapper */
+.nav-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 3px;
+  gap: 2px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #dbeafe;
+  font-family: "Inter", "Noto Sans Telugu", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-switch-btn:hover:not(.is-active) {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lang-switch-btn.is-active {
+  background-color: #ffffff;
+  color: #0b2545;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
 /* Search Bar */
 .nav-search {
   display: flex;
   align-items: stretch;
   height: 40px;
-  width: 100%;
-  max-width: 390px;
+  width: 280px;
+  max-width: 100%;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background-color: #ffffff;
@@ -2462,6 +2528,70 @@ body {
   box-shadow: 0 14px 30px rgba(10, 37, 64, 0.12);
 }
 
+.svc-card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #f8fbff;
+  border-bottom: 1px solid #e6eef7;
+}
+
+.svc-photo-tag-inline {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #e6f2ff;
+  color: #0b2545;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.svc-book-pill-inline {
+  width: auto;
+  height: auto;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #047857;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.svc-book-pill-inline:hover {
+  background-color: #059669;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+}
+
+.svc-photo-wrap.svc-photo-square {
+  aspect-ratio: 1 / 1;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.svc-photo-wrap.svc-photo-square img {
+  object-fit: cover;
+}
+
+.svc-photo-wrap.svc-photo-square.svc-photo-contain img {
+  object-fit: contain;
+}
+
 .svc-photo-wrap {
   position: relative;
   width: 100%;
@@ -2964,9 +3094,16 @@ body {
     min-height: 42px;
   }
 
+  .nav-right-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
   .nav-search {
+    width: auto;
     max-width: none;
-    flex: 1 1 260px;
+    flex: 1 1 240px;
   }
 
   .category-container {
@@ -3290,6 +3427,11 @@ body {
   .nav-link {
     font-size: 14.5px;
     min-height: 38px;
+  }
+
+  .nav-right-controls {
+    width: 100%;
+    gap: 10px;
   }
 
   .nav-search {

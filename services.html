@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261229" />
+  <link rel="stylesheet" href="styles.css?v=20261232" />
 </head>
 <body class="detail-page-body">
   <!-- ========== Header ========== -->
@@ -143,22 +143,29 @@
         </li>
       </ul>
 
-      <form class="nav-search" id="serviceSearchForm" role="search">
-        <input
-          type="search"
-          id="serviceSearchInput"
-          class="nav-search-input"
-          placeholder="Search services..."
-          aria-label="Search services"
-        />
-        <button type="submit" class="nav-search-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="20" y1="20" x2="16.2" y2="16.2" />
-          </svg>
-          <span>Search</span>
-        </button>
-      </form>
+      <div class="nav-right-controls">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-switch-btn is-active" data-lang="te" aria-pressed="true">తెలుగు</button>
+        </div>
+
+        <form class="nav-search" id="serviceSearchForm" role="search">
+          <input
+            type="search"
+            id="serviceSearchInput"
+            class="nav-search-input"
+            placeholder="Search services..."
+            aria-label="Search services"
+          />
+          <button type="submit" class="nav-search-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <span>Search</span>
+          </button>
+        </form>
+      </div>
     </div>
   </nav>
 
@@ -225,28 +232,30 @@
         </div>
 
         <div class="svc-photo-grid svc-photo-grid-3" id="svcCardsGrid">
-          <!-- Card 1: Free Installation -->
+          <!-- Card 1: RO Installation Service -->
           <article
             class="svc-photo-card"
             data-filter-group="installation"
-            data-service="Free Installation"
+            data-service="RO Installation Service"
             data-category="Installation"
             data-price="Free Service"
             data-details="Complete wall-mount or under-sink RO purifier installation, inlet/drain valve connection, raw and purified TDS check, leak testing, and quick usage demonstration."
             data-bullets="Wall-mount &amp; under-sink fitting|Digital raw &amp; purified TDS check|Leak-proof tubing &amp; valve setup|Full product demo &amp; warranty note"
           >
-            <div class="svc-photo-wrap">
-              <img src="assets/svc-installation.jpg" alt="Free RO Water Purifier Installation" loading="lazy" />
-              <span class="svc-photo-tag">Installation</span>
-              <button type="button" class="svc-photo-book-pill btn-book-service" data-service="Free Installation">
+            <div class="svc-card-top-bar">
+              <span class="svc-photo-tag-inline">Installation</span>
+              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Installation Service">
                 <span class="svc-book-dot" aria-hidden="true"></span>
                 <span>Book Now</span>
               </button>
             </div>
+            <div class="svc-photo-wrap svc-photo-square">
+              <img src="assets/svc-ro-installation.jpg" alt="Balaji Water Purifiers RO Installation Service" loading="lazy" />
+            </div>
             <div class="svc-photo-body">
               <span class="svc-photo-brand">BALAJI WATER PURIFIERS</span>
-              <h3 class="svc-photo-title">Free Installation</h3>
-              <p class="svc-photo-desc">Professional wall-mount and under-sink RO installation with TDS setup and leak testing.</p>
+              <h3 class="svc-photo-title">RO Installation Service</h3>
+              <p class="svc-photo-desc">Professional installation, perfect water flow setup, leak-free connection, and clean &amp; safe setup.</p>
               <div class="svc-photo-footer">
                 <div class="svc-price-block">
                   <span class="svc-price-label">ESTIMATED PRICE</span>
@@ -263,28 +272,30 @@
             </div>
           </article>
 
-          <!-- Card 2: AMC Plans -->
+          <!-- Card 2: RO Maintenance Service (AMC Plans) -->
           <article
             class="svc-photo-card"
             data-filter-group="amc"
-            data-service="AMC Plans"
+            data-service="RO Maintenance Service"
             data-category="AMC Plans"
             data-price="From ₹ 1,999/yr"
-            data-details="Annual Maintenance Contract (AMC) plans for home and commercial RO purifiers with scheduled preventive servicing, filter health inspection, and priority breakdown visits."
+            data-details="Annual Maintenance Contract (AMC) plans for home and commercial RO purifiers with scheduled filter cleaning, RO membrane check, TDS check, leakage check, and overall system health check."
             data-bullets="Scheduled periodic checkups|Priority same-day visit slot|TDS calibration &amp; sanitization|Home &amp; commercial coverage"
           >
-            <div class="svc-photo-wrap">
-              <img src="assets/svc-amc.jpg" alt="RO Purifier AMC Maintenance Plans" loading="lazy" />
-              <span class="svc-photo-tag">AMC Plans</span>
-              <button type="button" class="svc-photo-book-pill btn-book-service" data-service="AMC Plans">
+            <div class="svc-card-top-bar">
+              <span class="svc-photo-tag-inline">AMC Plans</span>
+              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Maintenance Service">
                 <span class="svc-book-dot" aria-hidden="true"></span>
                 <span>Book Now</span>
               </button>
             </div>
+            <div class="svc-photo-wrap svc-photo-square">
+              <img src="assets/svc-ro-maintenance.jpg" alt="Balaji Water Purifiers RO Maintenance and AMC Service" loading="lazy" />
+            </div>
             <div class="svc-photo-body">
               <span class="svc-photo-brand">BALAJI WATER PURIFIERS</span>
-              <h3 class="svc-photo-title">AMC Plans</h3>
-              <p class="svc-photo-desc">Worry-free yearly protection covering scheduled maintenance, inspections, and priority visits.</p>
+              <h3 class="svc-photo-title">RO Maintenance Service</h3>
+              <p class="svc-photo-desc">Filter cleaning, RO membrane check, TDS check, leakage check, and full AMC card tracking.</p>
               <div class="svc-photo-footer">
                 <div class="svc-price-block">
                   <span class="svc-price-label">STARTING AT</span>
@@ -301,28 +312,30 @@
             </div>
           </article>
 
-          <!-- Card 3: RO Service & Repair -->
+          <!-- Card 3: RO Repair & Services -->
           <article
             class="svc-photo-card"
             data-filter-group="repair"
-            data-service="RO Service & Repair"
+            data-service="RO Repair & Services"
             data-category="Repair & Service"
             data-price="From ₹ 350/visit"
             data-details="Fast doorstep RO diagnostics and repair for low flow, bad taste, water leakage, booster pump noise, SMPS power faults, and solenoid valve replacement across all brands."
             data-bullets="Low water flow &amp; taste troubleshooting|Pump, SMPS &amp; float valve repair|Leak sealing &amp; connector check|Multi-brand RO service support"
           >
-            <div class="svc-photo-wrap">
-              <img src="assets/svc-repair.jpg" alt="Doorstep RO Service and Repair" loading="lazy" />
-              <span class="svc-photo-tag">Repair &amp; Service</span>
-              <button type="button" class="svc-photo-book-pill btn-book-service" data-service="RO Service & Repair">
+            <div class="svc-card-top-bar">
+              <span class="svc-photo-tag-inline">Repair &amp; Service</span>
+              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Repair & Services">
                 <span class="svc-book-dot" aria-hidden="true"></span>
                 <span>Book Now</span>
               </button>
             </div>
+            <div class="svc-photo-wrap svc-photo-square">
+              <img src="assets/svc-ro-repair.jpg" alt="Balaji Water Purifiers RO Repair and Services" loading="lazy" />
+            </div>
             <div class="svc-photo-body">
               <span class="svc-photo-brand">BALAJI WATER PURIFIERS</span>
-              <h3 class="svc-photo-title">RO Service &amp; Repair</h3>
-              <p class="svc-photo-desc">Fast doorstep repair for low flow, bad taste, leakage, pump noise, and power issues.</p>
+              <h3 class="svc-photo-title">RO Repair &amp; Services</h3>
+              <p class="svc-photo-desc">RO service, fault repair, filter replacement, membrane change, and complete AMC by expert technicians.</p>
               <div class="svc-photo-footer">
                 <div class="svc-price-block">
                   <span class="svc-price-label">STARTING AT</span>
@@ -339,28 +352,30 @@
             </div>
           </article>
 
-          <!-- Card 4: Filter Replacement -->
+          <!-- Card 4: RO Spun Filter (Outside) Change Service -->
           <article
             class="svc-photo-card"
             data-filter-group="spares"
-            data-service="Filter Replacement"
+            data-service="RO Spun Filter Change Service"
             data-category="Genuine Spares"
             data-price="From ₹ 450/part"
-            data-details="Clean replacement of sediment pre-filters, carbon blocks, inline mineral cartridges, and high-TDS RO membranes using stocked genuine spare parts."
+            data-details="Quick replacement of the outside pre-filter spun cartridge to remove sand, mud, and rust, restore clean water flow, and extend the life of your RO membrane."
             data-bullets="80 / 100 / 110 GPD RO membranes|Sediment &amp; carbon inline cartridges|Mineral &amp; alkaline cartridge upgrade|Post-change TDS quality verification"
           >
-            <div class="svc-photo-wrap">
-              <img src="assets/svc-filter-replace.jpg" alt="RO Filter Replacement Service" loading="lazy" />
-              <span class="svc-photo-tag">Genuine Spares</span>
-              <button type="button" class="svc-photo-book-pill btn-book-service" data-service="Filter Replacement">
+            <div class="svc-card-top-bar">
+              <span class="svc-photo-tag-inline">Genuine Spares</span>
+              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Spun Filter Change Service">
                 <span class="svc-book-dot" aria-hidden="true"></span>
                 <span>Book Now</span>
               </button>
             </div>
+            <div class="svc-photo-wrap svc-photo-square">
+              <img src="assets/svc-spun-filter.jpg" alt="Balaji Water Purifiers RO Spun Filter Outside Change Service" loading="lazy" />
+            </div>
             <div class="svc-photo-body">
               <span class="svc-photo-brand">BALAJI WATER PURIFIERS</span>
-              <h3 class="svc-photo-title">Filter Replacement</h3>
-              <p class="svc-photo-desc">Genuine sediment, carbon, mineral cartridges, and RO membranes replaced cleanly on site.</p>
+              <h3 class="svc-photo-title">RO Spun Filter Change Service</h3>
+              <p class="svc-photo-desc">Outside spun filter change, pre-filter service, clean water flow, and RO performance maintenance.</p>
               <div class="svc-photo-footer">
                 <div class="svc-price-block">
                   <span class="svc-price-label">STARTING AT</span>
@@ -387,13 +402,15 @@
             data-details="Accurate on-site testing of borewell, municipal, and purified water TDS levels so you choose the ideal purifier capacity and membrane rating."
             data-bullets="Digital TDS meter testing|Raw vs purified comparison|Right purifier capacity advice|Free with any new installation"
           >
-            <div class="svc-photo-wrap svc-photo-contain">
-              <img src="assets/cat-ro-purifier.jpg" alt="On-site Water TDS Testing" loading="lazy" />
-              <span class="svc-photo-tag">Water Checkup</span>
-              <button type="button" class="svc-photo-book-pill btn-book-service" data-service="Water TDS Testing">
+            <div class="svc-card-top-bar">
+              <span class="svc-photo-tag-inline">Water Checkup</span>
+              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="Water TDS Testing">
                 <span class="svc-book-dot" aria-hidden="true"></span>
                 <span>Book Now</span>
               </button>
+            </div>
+            <div class="svc-photo-wrap svc-photo-square svc-photo-contain">
+              <img src="assets/cat-ro-purifier.jpg" alt="On-site Water TDS Testing" loading="lazy" />
             </div>
             <div class="svc-photo-body">
               <span class="svc-photo-brand">BALAJI WATER PURIFIERS</span>
@@ -425,13 +442,15 @@
             data-details="Turnkey inspection, vessel media change, high-pressure pump maintenance, and membrane cleaning for 25–500 LPH commercial &amp; industrial RO plants."
             data-bullets="25 to 500 LPH plant servicing|Sand &amp; carbon vessel media change|High-pressure pump inspection|Schools, hotels, offices &amp; factories"
           >
-            <div class="svc-photo-wrap svc-photo-contain">
-              <img src="assets/cat-ro-plant.jpg" alt="Commercial and Industrial RO Plant Servicing" loading="lazy" />
-              <span class="svc-photo-tag">Commercial</span>
-              <button type="button" class="svc-photo-book-pill btn-book-service" data-service="Commercial Plant Servicing">
+            <div class="svc-card-top-bar">
+              <span class="svc-photo-tag-inline">Commercial</span>
+              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="Commercial Plant Servicing">
                 <span class="svc-book-dot" aria-hidden="true"></span>
                 <span>Book Now</span>
               </button>
+            </div>
+            <div class="svc-photo-wrap svc-photo-square svc-photo-contain">
+              <img src="assets/cat-ro-plant.jpg" alt="Commercial and Industrial RO Plant Servicing" loading="lazy" />
             </div>
             <div class="svc-photo-body">
               <span class="svc-photo-brand">BALAJI WATER PURIFIERS</span>
@@ -692,6 +711,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261228"></script>
+  <script src="i18n.js?v=20261232"></script>
+  <script src="script.js?v=20261230"></script>
 </body>
 </html>

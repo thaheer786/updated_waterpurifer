@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228" />
+  <link rel="stylesheet" href="styles.css?v=20261231" />
 </head>
 <body class="detail-page-body">
   <!-- ========== Header ========== -->
@@ -143,22 +143,29 @@
         </li>
       </ul>
 
-      <form class="nav-search" id="detailSearchForm" role="search">
-        <input
-          type="search"
-          id="detailSearchInput"
-          class="nav-search-input"
-          placeholder="Search Products/Services"
-          aria-label="Search water purifiers"
-        />
-        <button type="submit" class="nav-search-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="20" y1="20" x2="16.2" y2="16.2" />
-          </svg>
-          <span>Search</span>
-        </button>
-      </form>
+      <div class="nav-right-controls">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-switch-btn is-active" data-lang="te" aria-pressed="true">తెలుగు</button>
+        </div>
+
+        <form class="nav-search" id="detailSearchForm" role="search">
+          <input
+            type="search"
+            id="detailSearchInput"
+            class="nav-search-input"
+            placeholder="Search Products/Services"
+            aria-label="Search water purifiers"
+          />
+          <button type="submit" class="nav-search-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <span>Search</span>
+          </button>
+        </form>
+      </div>
     </div>
   </nav>
 
@@ -934,6 +941,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261228"></script>
+  <script src="i18n.js?v=20261230"></script>
+  <script src="script.js?v=20261230"></script>
 </body>
 </html>

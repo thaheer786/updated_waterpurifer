@@ -285,6 +285,13 @@ if (productsTrack) {
     updateCarouselButtons();
   });
 
+  window.addEventListener("balaji:langchange", () => {
+    setTimeout(() => {
+      measureLoopWidth();
+      wrapScrollPosition();
+    }, 30);
+  });
+
   // Pause gently on card hover, resume immediately when mouse leaves
   productsTrack.addEventListener("mouseenter", () => {
     isUserHovering = true;
@@ -628,19 +635,21 @@ document.querySelectorAll(".svc-btn-details").forEach((btn) => {
   btn.addEventListener("click", () => {
     const card = btn.closest(".svc-photo-card");
     if (!card || !serviceDetailsModal) return;
+    const t = (str) => (window.balajiI18n ? window.balajiI18n.t(str) : str);
     activeDetailServiceName = card.dataset.service || "RO Service";
-    if (svcDetailsTitle) svcDetailsTitle.textContent = activeDetailServiceName;
-    if (svcDetailsTag) svcDetailsTag.textContent = card.dataset.category || "Service";
+    if (svcDetailsTitle) svcDetailsTitle.textContent = t(activeDetailServiceName);
+    if (svcDetailsTag) svcDetailsTag.textContent = t(card.dataset.category || "Service");
     if (svcDetailsPrice) {
-      svcDetailsPrice.textContent = `Estimated Price: ${card.dataset.price || "Free Service"}`;
+      const priceVal = card.dataset.price || "Free Service";
+      svcDetailsPrice.textContent = `${t("Estimated Price:")} ${t(priceVal)}`;
     }
-    if (svcDetailsDesc) svcDetailsDesc.textContent = card.dataset.details || "";
+    if (svcDetailsDesc) svcDetailsDesc.textContent = t(card.dataset.details || "");
     if (svcDetailsList) {
       svcDetailsList.innerHTML = "";
       const bullets = (card.dataset.bullets || "").split("|").filter(Boolean);
       bullets.forEach((text) => {
         const li = document.createElement("li");
-        li.textContent = text;
+        li.textContent = t(text);
         svcDetailsList.appendChild(li);
       });
     }
