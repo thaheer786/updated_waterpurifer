@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="admin.css?v=20261238" />
+  <link rel="stylesheet" href="admin.css?v=20261240" />
 </head>
 <body>
   <!-- ========== Login View (Shown when unauthenticated) ========== -->
@@ -403,22 +403,35 @@
     </main>
   </div>
 
-  <!-- ========== Add / Edit Product Modal ========== -->
+  <!-- ========== Add / Edit Purifier Model Modal (Reference Image 2) ========== -->
   <div class="modal-backdrop" id="productModal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
-      <div class="modal-head">
-        <h2 id="productModalTitle">Add Purifier</h2>
+    <div class="modal-box modal-box-ref" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-head modal-head-ref">
+        <div class="modal-title-with-icon">
+          <svg class="modal-title-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.6S5.5 10.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.6 12 2.6z" />
+          </svg>
+          <h2 id="productModalTitle">Edit Purifier Model</h2>
+        </div>
         <button type="button" class="modal-x" data-close="productModal" aria-label="Close">&times;</button>
       </div>
-      <form id="productForm" class="admin-form">
+      <form id="productForm" class="admin-form admin-form-ref">
         <input type="hidden" id="prodId" />
-        <div class="field-group">
-          <label for="prodName">Purifier Name</label>
-          <input type="text" id="prodName" placeholder="e.g. 100 LPH Commercial RO System" required />
+        <input type="hidden" id="prodStock" value="true" />
+        <input type="hidden" id="prodDesc" value="" />
+
+        <div class="field-group field-group-ref">
+          <label for="prodName">Purifier Full Model Name <span class="req-star">*</span></label>
+          <input type="text" id="prodName" placeholder="e.g. G+Series UV Plus Under-Sink Direct Flow Purifier" required />
         </div>
+
         <div class="field-row">
-          <div class="field-group">
-            <label for="prodCategory">Category</label>
+          <div class="field-group field-group-ref">
+            <label for="prodModel">Model Series / Brand <span class="req-star">*</span></label>
+            <input type="text" id="prodModel" placeholder="e.g. G+Series" required />
+          </div>
+          <div class="field-group field-group-ref">
+            <label for="prodCategory">Category &amp; size <span class="req-star">*</span></label>
             <select id="prodCategory">
               <option value="Water Purifiers">Water Purifiers</option>
               <option value="Domestic">Domestic</option>
@@ -428,100 +441,123 @@
               <option value="Industrial">Industrial</option>
             </select>
           </div>
-          <div class="field-group">
-            <label for="prodModel">Model</label>
-            <input type="text" id="prodModel" placeholder="e.g. Commercial 100" required />
-          </div>
         </div>
+
         <div class="field-row">
-          <div class="field-group">
-            <label for="prodPrice">Price (₹)</label>
-            <input type="number" id="prodPrice" min="0" placeholder="65000" required />
+          <div class="field-group field-group-ref">
+            <label for="prodPrice">Price (₹ INR) <span class="req-star">*</span></label>
+            <input type="number" id="prodPrice" min="0" placeholder="8990" required />
           </div>
-          <div class="field-group">
-            <label for="prodStock">Stock Status</label>
-            <select id="prodStock">
-              <option value="true">In Stock</option>
-              <option value="false">Out of Stock</option>
-            </select>
+          <div class="field-group field-group-ref">
+            <label for="prodMrp">Original MRP (₹ INR)</label>
+            <input type="number" id="prodMrp" min="0" placeholder="14990" />
           </div>
         </div>
-        <div class="field-group">
-          <label for="prodImage">Image Asset</label>
-          <select id="prodImage">
-            <option value="assets/cat-commercial-ro.jpg">Commercial RO System</option>
-            <option value="assets/cat-ro-purifier.jpg">RO Water Purifier</option>
-            <option value="assets/cat-ro-plant.jpg">RO Plant Skid</option>
-            <option value="assets/cat-purification-plant.jpg">Purification Plant</option>
-            <option value="assets/prod-black-commercial-ro.jpg">Black Cabinet Commercial RO</option>
-            <option value="assets/cat-domestic-components.jpg">Domestic RO Membrane</option>
-            <option value="assets/cat-spare-parts.jpg">Mineral Cartridge &amp; Box</option>
-            <option value="assets/prod-inline-sediment.jpg">Inline Sediment Filter</option>
-            <option value="assets/prod-gold-membrane.jpg">Gold RO Membrane</option>
-            <option value="assets/prod-orange-membrane.jpg">Orange RO Membrane</option>
-            <option value="assets/cat-filters.jpg">Filter Cartridges Set</option>
-          </select>
+
+        <div class="field-group field-group-ref">
+          <label>Stock Status <span class="req-star">*</span></label>
+          <button type="button" class="stock-bar-toggle is-in" id="prodStockToggle" aria-pressed="true">
+            <span class="stock-bar-dot" aria-hidden="true"></span>
+            <span id="prodStockLabel">✓ In Stock</span>
+          </button>
         </div>
-        <div class="field-group">
-          <label for="prodDesc">Description</label>
-          <textarea id="prodDesc" rows="2" placeholder="Short purifier highlights..."></textarea>
+
+        <div class="field-group field-group-ref">
+          <label for="prodImage">Purifier Product Image <span class="req-star">*</span></label>
+          <div class="upload-dropzone">
+            <div class="upload-preview-box upload-preview-contain">
+              <img id="prodImgPreview" src="assets/cat-commercial-ro.jpg" alt="Purifier preview" />
+            </div>
+            <div class="upload-controls">
+              <input type="file" id="prodImgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              <button type="button" class="btn-upload-file" id="prodUploadTrigger">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 16l-4-4-4 4" />
+                  <path d="M12 12v9" />
+                  <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+                </svg>
+                <span id="prodUploadLabel">Choose / Upload Image File</span>
+              </button>
+              <input type="text" id="prodImage" class="upload-url-input" placeholder="assets/cat-commercial-ro.jpg or https://..." required />
+            </div>
+          </div>
         </div>
+
         <p class="form-msg" id="prodFormMsg"></p>
-        <div class="modal-foot">
-          <button type="button" class="btn-outline" data-close="productModal">Cancel</button>
-          <button type="submit" class="btn-primary">Save Purifier</button>
+        <div class="modal-foot modal-foot-ref">
+          <button type="button" class="btn-cancel-link" data-close="productModal">Cancel</button>
+          <button type="submit" class="btn-pill-submit" id="prodSubmitBtn">Update Purifier</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========== Add / Edit Service Modal ========== -->
+  <!-- ========== Add / Edit Service Offering Modal (Reference Image 1) ========== -->
   <div class="modal-backdrop" id="serviceModal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
-      <div class="modal-head">
-        <h2 id="serviceModalTitle">Add Service</h2>
+    <div class="modal-box modal-box-ref" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+      <div class="modal-head modal-head-ref">
+        <div class="modal-title-with-icon">
+          <svg class="modal-title-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z" />
+            <path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15z" />
+          </svg>
+          <h2 id="serviceModalTitle">Edit Service Offering</h2>
+        </div>
         <button type="button" class="modal-x" data-close="serviceModal" aria-label="Close">&times;</button>
       </div>
-      <form id="serviceForm" class="admin-form">
+      <form id="serviceForm" class="admin-form admin-form-ref">
         <input type="hidden" id="svcId" />
-        <div class="field-group">
-          <label for="svcTitle">Service Title</label>
-          <input type="text" id="svcTitle" placeholder="e.g. RO Installation Service" required />
+
+        <div class="field-group field-group-ref">
+          <label for="svcTitle">Service Title <span class="req-star">*</span></label>
+          <input type="text" id="svcTitle" placeholder="e.g. Free Installation" required />
         </div>
-        <div class="field-row">
-          <div class="field-group">
-            <label for="svcBadge">Badge Tag</label>
-            <input type="text" id="svcBadge" placeholder="e.g. Installation" required />
+
+        <div class="field-group field-group-ref">
+          <label for="svcBadge">Badge Tag <span class="req-star">*</span></label>
+          <input type="text" id="svcBadge" placeholder="e.g. Installation" required />
+        </div>
+
+        <div class="field-group field-group-ref">
+          <label for="svcImage">Service Banner Image <span class="req-star">*</span></label>
+          <div class="upload-dropzone">
+            <div class="upload-preview-box">
+              <img id="svcImgPreview" src="assets/svc-ro-repair.jpg" alt="Service preview" />
+            </div>
+            <div class="upload-controls">
+              <input type="file" id="svcImgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              <button type="button" class="btn-upload-file" id="svcUploadTrigger">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 16l-4-4-4 4" />
+                  <path d="M12 12v9" />
+                  <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+                </svg>
+                <span id="svcUploadLabel">Choose / Upload Image File</span>
+              </button>
+              <input type="text" id="svcImage" class="upload-url-input" placeholder="assets/svc-ro-repair.jpg or https://..." required />
+            </div>
           </div>
-          <div class="field-group">
-            <label for="svcPrice">Estimated Price</label>
-            <input type="text" id="svcPrice" placeholder="e.g. Free Service" />
-          </div>
         </div>
-        <div class="field-group">
-          <label for="svcImage">Image Asset</label>
-          <select id="svcImage">
-            <option value="assets/svc-ro-installation.jpg">RO Installation Poster</option>
-            <option value="assets/svc-ro-repair.jpg">RO Repair &amp; Services Poster</option>
-            <option value="assets/svc-spun-filter.jpg">RO Spun Filter Change Poster</option>
-            <option value="assets/svc-ro-maintenance.jpg">RO Maintenance / AMC Poster</option>
-            <option value="assets/cat-ro-purifier.jpg">Water TDS Testing Unit</option>
-            <option value="assets/cat-ro-plant.jpg">Commercial Plant Servicing</option>
-          </select>
+
+        <div class="field-group field-group-ref">
+          <label for="svcDesc">Service Description <span class="req-star">*</span></label>
+          <textarea id="svcDesc" rows="3" placeholder="Expert wall mounting &amp; pipe fitting included with every domestic RO." required></textarea>
         </div>
-        <div class="field-group">
-          <label for="svcDesc">Description</label>
-          <textarea id="svcDesc" rows="3" placeholder="Brief description of what is included..."></textarea>
+
+        <div class="field-group field-group-ref">
+          <label for="svcPrice">Estimated Price</label>
+          <input type="text" id="svcPrice" placeholder="e.g. Free Service or From ₹ 350/visit" />
         </div>
+
         <p class="form-msg" id="svcFormMsg"></p>
-        <div class="modal-foot">
-          <button type="button" class="btn-outline" data-close="serviceModal">Cancel</button>
-          <button type="submit" class="btn-primary">Save Service</button>
+        <div class="modal-foot modal-foot-ref">
+          <button type="button" class="btn-cancel-link" data-close="serviceModal">Cancel</button>
+          <button type="submit" class="btn-pill-submit" id="svcSubmitBtn">Update Service</button>
         </div>
       </form>
     </div>
   </div>
 
-  <script src="admin.js?v=20261238"></script>
+  <script src="admin.js?v=20261240"></script>
 </body>
 </html>

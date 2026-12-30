@@ -81,12 +81,13 @@
         : p.description
       : "Genuine Balaji quality & support";
 
+    const mrpAttr = p.mrp && Number(p.mrp) > Number(p.price) ? ` data-mrp="₹ ${formatNumber(p.mrp)}"` : "";
     return `
       <article class="product-card"
         data-db-id="${esc(p._id || "")}"
         data-category="${esc(mapProductCategorySlug(p.category))}"
         data-product="${esc(p.name)}"
-        data-price="${esc(priceLabel)}"
+        data-price="${esc(priceLabel)}"${mrpAttr}
         data-stock="${inStock ? "true" : "false"}">
         <div class="product-image-wrap">
           ${stockBadge}
@@ -120,13 +121,14 @@
     const safeImg = esc(p.image || "assets/cat-commercial-ro.jpg");
     const safeId = esc((p.code || p._id || "item").toString().replace(/[^a-zA-Z0-9_-]/g, ""));
 
+    const mrpAttr = p.mrp && Number(p.mrp) > Number(p.price) ? ` data-mrp="₹ ${formatNumber(p.mrp)}"` : "";
     return `
       <article
         class="wp-detail-card"
         id="${safeId}"
         data-db-id="${esc(p._id || "")}"
         data-product="${esc(p.name)}"
-        data-price="${esc(priceLabel)}"
+        data-price="${esc(priceLabel)}"${mrpAttr}
         data-stock="${inStock ? "true" : "false"}"
       >
         <div class="wp-card-header">

@@ -898,7 +898,7 @@ if (serviceSearchForm && serviceSearchInput) {
         title: prodCard.dataset.product || "",
         price: prodCard.dataset.price || "",
         status: prodCard.dataset.stock === "false" ? "Out of Stock" : "In Stock",
-        subNote: "",
+        subNote: prodCard.dataset.mrp || "",
         isContain: true,
       });
       return;
@@ -917,7 +917,7 @@ if (serviceSearchForm && serviceSearchInput) {
         title: detailCard.dataset.product || "",
         price: detailCard.dataset.price || "",
         status: detailCard.dataset.stock === "false" ? "Out of Stock" : "In Stock",
-        subNote: "",
+        subNote: detailCard.dataset.mrp || "",
         isContain: true,
       });
     }

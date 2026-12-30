@@ -1,5 +1,6 @@
 require("dotenv").config();
 const path = require("path");
+const fs = require("fs");
 const crypto = require("crypto");
 const express = require("express");
 const cors = require("cors");
@@ -15,7 +16,7 @@ const SESSION_SECRET =
   crypto.createHash("sha256").update(MONGODB_URI || "balaji-secret").digest("hex");
 
 app.use(cors());
-app.use(express.json({ limit: "2mb" }));
+app.use(express.json({ limit: "10mb" }));
 
 // Block sensitive server/config files from static exposure
 app.use((req, res, next) => {
@@ -108,6 +109,7 @@ const productSchema = new mongoose.Schema(
     category: { type: String, required: true, trim: true },
     model: { type: String, default: "Balaji Series", trim: true },
     price: { type: Number, required: true, min: 0 },
+    mrp: { type: Number, default: 0, min: 0 },
     unit: { type: String, default: "Piece", trim: true },
     image: { type: String, default: "assets/cat-commercial-ro.jpg", trim: true },
     inStock: { type: Boolean, default: true },
@@ -428,6 +430,33 @@ app.get("/api/dashboard", requireAuth, async (_req, res) => {
   }
 });
 
+app.post("/api/upload", requireAuth, (req, res) => {
+  try {
+    const { dataUrl } = req.body || {};
+    if (!dataUrl || typeof dataUrl !== "string") {
+      return res.status(400).json({ error: "No image data provided." });
+    }
+    const match = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
+    if (!match) {
+      return res.status(400).json({ error: "Only PNG, JPG, WEBP, or GIF images are allowed." });
+    }
+    const rawExt = match[1].toLowerCase();
+    const ext = rawExt === "jpeg" ? "jpg" : rawExt;
+    const buffer = Buffer.from(match[2], "base64");
+    if (buffer.length > 6 * 1024 * 1024) {
+      return res.status(400).json({ error: "Image must be 6 MB or smaller." });
+    }
+    const uploadsDir = path.join(__dirname, "assets", "uploads");
+    fs.mkdirSync(uploadsDir, { recursive: true });
+    const fileName = `img-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.${ext}`;
+    fs.writeFileSync(path.join(uploadsDir, fileName), buffer);
+    return res.status(201).json({ url: `assets/uploads/${fileName}` });
+  } catch (err) {
+    console.error("Upload error:", err);
+    return res.status(500).json({ error: "Failed to save uploaded image." });
+  }
+});
+
 // ========== Product CRUD Routes ==========
 app.get("/api/products", async (req, res) => {
   try {
@@ -450,7 +479,7 @@ app.get("/api/products", async (req, res) => {
 
 app.post("/api/products", requireAuth, async (req, res) => {
   try {
-    const { name, category, model, price, unit, image, inStock, description } = req.body || {};
+    const { name, category, model, price, mrp, unit, image, inStock, description } = req.body || {};
     if (!name || !category || price === undefined || price === "") {
       return res.status(400).json({ error: "Name, category, and price are required." });
     }
@@ -461,6 +490,7 @@ app.post("/api/products", requireAuth, async (req, res) => {
       category: category.trim(),
       model: (model || "Balaji Series").trim(),
       price: Number(price),
+      mrp: mrp !== undefined && mrp !== "" ? Number(mrp) : 0,
       unit: (unit || "Piece").trim(),
       image: (image || "assets/cat-commercial-ro.jpg").trim(),
       inStock: inStock !== false,
@@ -480,10 +510,10 @@ app.put("/api/products/:id", requireAuth, async (req, res) => {
     if (!existing) return res.status(404).json({ error: "Product not found." });
 
     const prevStock = existing.inStock;
-    const fields = ["name", "category", "model", "price", "unit", "image", "inStock", "description"];
+    const fields = ["name", "category", "model", "price", "mrp", "unit", "image", "inStock", "description"];
     fields.forEach((f) => {
       if (req.body[f] !== undefined) {
-        existing[f] = f === "price" ? Number(req.body[f]) : req.body[f];
+        existing[f] = f === "price" || f === "mrp" ? Number(req.body[f] || 0) : req.body[f];
       }
     });
     await existing.save();

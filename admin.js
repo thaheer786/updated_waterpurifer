@@ -251,22 +251,123 @@ productsTableBody.addEventListener("click", async (e) => {
   }
 });
 
-// Product Modal
+// ========== Shared Image Upload & Preview Helper ==========
+function bindImageUploader({ fileInputId, triggerId, labelId, urlInputId, previewId, msgEl }) {
+  const fileInput = document.getElementById(fileInputId);
+  const triggerBtn = document.getElementById(triggerId);
+  const labelEl = document.getElementById(labelId);
+  const urlInput = document.getElementById(urlInputId);
+  const previewImg = document.getElementById(previewId);
+
+  if (!fileInput || !triggerBtn || !urlInput || !previewImg) return;
+
+  triggerBtn.addEventListener("click", () => fileInput.click());
+
+  urlInput.addEventListener("input", () => {
+    const val = urlInput.value.trim();
+    if (val) previewImg.src = val;
+  });
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (file.size > 6 * 1024 * 1024) {
+      msgEl.textContent = "Please choose an image smaller than 6 MB.";
+      msgEl.className = "form-msg is-error";
+      fileInput.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const dataUrl = reader.result;
+      previewImg.src = dataUrl;
+      triggerBtn.disabled = true;
+      const prevText = labelEl.textContent;
+      labelEl.textContent = "Uploading image...";
+      msgEl.textContent = "";
+      try {
+        const res = await api("/api/upload", {
+          method: "POST",
+          body: JSON.stringify({ dataUrl }),
+        });
+        urlInput.value = res.url;
+        previewImg.src = res.url;
+        msgEl.textContent = "Image uploaded! Click Update to save.";
+        msgEl.className = "form-msg is-success";
+      } catch (err) {
+        msgEl.textContent = err.message || "Image upload failed.";
+        msgEl.className = "form-msg is-error";
+      } finally {
+        triggerBtn.disabled = false;
+        labelEl.textContent = prevText;
+        fileInput.value = "";
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Product Modal (Reference Image 2)
 const productModal = document.getElementById("productModal");
 const productForm = document.getElementById("productForm");
 const prodFormMsg = document.getElementById("prodFormMsg");
+const prodStockInput = document.getElementById("prodStock");
+const prodStockToggle = document.getElementById("prodStockToggle");
+const prodStockLabel = document.getElementById("prodStockLabel");
+const prodImgPreview = document.getElementById("prodImgPreview");
+const prodSubmitBtn = document.getElementById("prodSubmitBtn");
+
+function setProductStockUI(inStock) {
+  const isAvailable = inStock !== false;
+  prodStockInput.value = isAvailable ? "true" : "false";
+  prodStockToggle.classList.toggle("is-in", isAvailable);
+  prodStockToggle.classList.toggle("is-out", !isAvailable);
+  prodStockToggle.setAttribute("aria-pressed", String(isAvailable));
+  prodStockLabel.textContent = isAvailable ? "✓ In Stock" : "Out of Stock";
+}
+
+if (prodStockToggle) {
+  prodStockToggle.addEventListener("click", () => {
+    setProductStockUI(prodStockInput.value !== "true");
+  });
+}
+
+bindImageUploader({
+  fileInputId: "prodImgFile",
+  triggerId: "prodUploadTrigger",
+  labelId: "prodUploadLabel",
+  urlInputId: "prodImage",
+  previewId: "prodImgPreview",
+  msgEl: prodFormMsg,
+});
 
 function openProductModal(item = null) {
   prodFormMsg.textContent = "";
-  document.getElementById("productModalTitle").textContent = item ? "Edit Purifier" : "Add Purifier";
+  prodFormMsg.className = "form-msg";
+  document.getElementById("productModalTitle").textContent = item ? "Edit Purifier Model" : "Add Purifier Model";
+  prodSubmitBtn.textContent = item ? "Update Purifier" : "Create Purifier";
   document.getElementById("prodId").value = item ? item._id : "";
   document.getElementById("prodName").value = item ? item.name : "";
-  document.getElementById("prodCategory").value = item ? item.category : "Water Purifiers";
   document.getElementById("prodModel").value = item ? item.model : "";
+
+  const catSelect = document.getElementById("prodCategory");
+  const targetCat = item ? item.category : "Water Purifiers";
+  if (targetCat && !Array.from(catSelect.options).some((o) => o.value === targetCat)) {
+    const opt = document.createElement("option");
+    opt.value = targetCat;
+    opt.textContent = targetCat;
+    catSelect.appendChild(opt);
+  }
+  catSelect.value = targetCat;
+
   document.getElementById("prodPrice").value = item ? item.price : "";
-  document.getElementById("prodStock").value = item ? String(item.inStock) : "true";
-  document.getElementById("prodImage").value = item ? item.image : "assets/cat-commercial-ro.jpg";
-  document.getElementById("prodDesc").value = item ? item.description : "";
+  document.getElementById("prodMrp").value = item && item.mrp ? item.mrp : "";
+  setProductStockUI(item ? item.inStock : true);
+  const imgUrl = item && item.image ? item.image : "assets/cat-commercial-ro.jpg";
+  document.getElementById("prodImage").value = imgUrl;
+  prodImgPreview.src = imgUrl;
+  document.getElementById("prodDesc").value = item ? item.description || "" : "";
   productModal.hidden = false;
 }
 
@@ -277,13 +378,15 @@ productForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   prodFormMsg.textContent = "";
   const id = document.getElementById("prodId").value;
+  const mrpVal = document.getElementById("prodMrp").value.trim();
   const payload = {
     name: document.getElementById("prodName").value.trim(),
     category: document.getElementById("prodCategory").value,
     model: document.getElementById("prodModel").value.trim(),
     price: Number(document.getElementById("prodPrice").value),
-    inStock: document.getElementById("prodStock").value === "true",
-    image: document.getElementById("prodImage").value,
+    mrp: mrpVal ? Number(mrpVal) : 0,
+    inStock: prodStockInput.value === "true",
+    image: document.getElementById("prodImage").value.trim(),
     description: document.getElementById("prodDesc").value.trim(),
   };
   try {
@@ -376,20 +479,35 @@ servicesTableBody.addEventListener("click", async (e) => {
   }
 });
 
-// Service Modal
+// Service Modal (Reference Image 1)
 const serviceModal = document.getElementById("serviceModal");
 const serviceForm = document.getElementById("serviceForm");
 const svcFormMsg = document.getElementById("svcFormMsg");
+const svcImgPreview = document.getElementById("svcImgPreview");
+const svcSubmitBtn = document.getElementById("svcSubmitBtn");
+
+bindImageUploader({
+  fileInputId: "svcImgFile",
+  triggerId: "svcUploadTrigger",
+  labelId: "svcUploadLabel",
+  urlInputId: "svcImage",
+  previewId: "svcImgPreview",
+  msgEl: svcFormMsg,
+});
 
 function openServiceModal(item = null) {
   svcFormMsg.textContent = "";
-  document.getElementById("serviceModalTitle").textContent = item ? "Edit Service" : "Add Service";
+  svcFormMsg.className = "form-msg";
+  document.getElementById("serviceModalTitle").textContent = item ? "Edit Service Offering" : "Add Service Offering";
+  svcSubmitBtn.textContent = item ? "Update Service" : "Create Service";
   document.getElementById("svcId").value = item ? item._id : "";
   document.getElementById("svcTitle").value = item ? item.title : "";
   document.getElementById("svcBadge").value = item ? item.badge : "";
-  document.getElementById("svcPrice").value = item ? item.price : "Free Service";
-  document.getElementById("svcImage").value = item ? item.image : "assets/svc-ro-repair.jpg";
-  document.getElementById("svcDesc").value = item ? item.description : "";
+  document.getElementById("svcPrice").value = item ? item.price || "" : "Free Service";
+  const imgUrl = item && item.image ? item.image : "assets/svc-ro-repair.jpg";
+  document.getElementById("svcImage").value = imgUrl;
+  svcImgPreview.src = imgUrl;
+  document.getElementById("svcDesc").value = item ? item.description || "" : "";
   serviceModal.hidden = false;
 }
 
@@ -403,7 +521,7 @@ serviceForm.addEventListener("submit", async (e) => {
     title: document.getElementById("svcTitle").value.trim(),
     badge: document.getElementById("svcBadge").value.trim(),
     price: document.getElementById("svcPrice").value.trim() || "Free Service",
-    image: document.getElementById("svcImage").value,
+    image: document.getElementById("svcImage").value.trim(),
     description: document.getElementById("svcDesc").value.trim(),
   };
   try {

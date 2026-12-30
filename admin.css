@@ -854,6 +854,272 @@ body {
   margin-top: 4px;
 }
 
+/* ===== Reference Edit Modals (Images 1 & 2) ===== */
+.modal-box-ref {
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 22px 26px 24px;
+  box-shadow: 0 28px 70px rgba(7, 25, 47, 0.3);
+}
+
+.modal-head-ref {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-title-icon {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.modal-head-ref h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0b1b34;
+  letter-spacing: -0.015em;
+}
+
+.modal-head-ref .modal-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #94a3b8;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.modal-head-ref .modal-x:hover {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+.admin-form-ref {
+  gap: 15px;
+}
+
+.field-group-ref label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.req-star {
+  color: #0f172a;
+}
+
+.field-group-ref input,
+.field-group-ref select,
+.field-group-ref textarea {
+  padding: 11px 15px;
+  border: 1px solid #dce3ec;
+  border-radius: 13px;
+  background-color: #ffffff;
+  font-size: 14px;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-group-ref textarea {
+  resize: vertical;
+  min-height: 76px;
+  line-height: 1.45;
+}
+
+/* Full-width Interactive Stock Status Toggle Pill (Image 2) */
+.stock-bar-toggle {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #86efac;
+  background-color: #ecfdf5;
+  color: #047857;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.stock-bar-toggle:hover {
+  filter: brightness(0.98);
+}
+
+.stock-bar-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #059669;
+  flex-shrink: 0;
+}
+
+.stock-bar-toggle.is-out {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+.stock-bar-toggle.is-out .stock-bar-dot {
+  background-color: #dc2626;
+}
+
+/* Dashed Image Upload Box (Images 1 & 2) */
+.upload-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1.5px dashed #7dd3fc;
+  border-radius: 16px;
+  background-color: #f8fcff;
+}
+
+.upload-preview-box {
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.upload-preview-contain img {
+  object-fit: contain;
+  padding: 4px;
+}
+
+.upload-controls {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.btn-upload-file {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #009fe3 0%, #1d5ee6 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  transition: transform 0.12s ease, opacity 0.14s ease;
+}
+
+.btn-upload-file:hover {
+  opacity: 0.94;
+}
+
+.btn-upload-file:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.upload-url-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px !important;
+  border: 1px solid #dce3ec !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  font-size: 12.5px !important;
+  color: #334155 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+.modal-foot-ref {
+  margin-top: 2px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-cancel-link {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancel-link:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.btn-pill-submit {
+  height: 44px;
+  padding: 0 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0099db 0%, #00b4d8 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 168, 232, 0.34);
+  transition: transform 0.12s ease, opacity 0.14s ease;
+}
+
+.btn-pill-submit:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+  .upload-dropzone {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .upload-preview-box {
+    width: 100%;
+    height: 120px;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1120px) {
   .kpi-grid {
