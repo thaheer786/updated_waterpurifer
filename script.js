@@ -195,6 +195,17 @@ function setupInfiniteTrack() {
   measureLoopWidth();
 }
 
+window.balajiRefreshCarousel = function () {
+  if (!productsTrack) return;
+  productsTrack.querySelectorAll('.product-card[data-clone="true"]').forEach((c) => c.remove());
+  productsTrack.dataset.cloned = "false";
+  autoScrollPos = 0;
+  productsTrack.scrollLeft = 0;
+  setupInfiniteTrack();
+  measureLoopWidth();
+  updateCarouselButtons();
+};
+
 function measureLoopWidth() {
   if (!productsTrack) return;
   const firstClone = productsTrack.querySelector('.product-card[data-clone="true"]');
@@ -503,18 +514,51 @@ document.addEventListener("keydown", (event) => {
   }
 });
 if (adminLoginForm) {
-  adminLoginForm.addEventListener("submit", (event) => {
+  adminLoginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const user = document.getElementById("adminUsername").value.trim();
-    const pass = document.getElementById("adminPassword").value.trim();
-    if (!user || !pass) {
-      adminFeedback.textContent = "Please enter both Admin ID and password.";
+    const username = document.getElementById("adminUsername").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    if (!username || !password) {
+      adminFeedback.textContent = "Please enter both Admin Username and password.";
       adminFeedback.className = "form-feedback is-error";
       return;
     }
-    adminFeedback.textContent = "Preview mode: Admin portal authentication is not yet connected.";
-    adminFeedback.className = "form-feedback is-success";
-    adminLoginForm.reset();
+
+    const submitBtn = adminLoginForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+    }
+    adminFeedback.textContent = "Connecting to Admin Portal...";
+    adminFeedback.className = "form-feedback";
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.token) {
+        throw new Error(data.error || "Invalid username or password.");
+      }
+      try {
+        localStorage.setItem("balaji_admin_token", data.token);
+      } catch {
+        // Ignore storage errors
+      }
+      adminFeedback.textContent = "Login successful! Redirecting to dashboard...";
+      adminFeedback.className = "form-feedback is-success";
+      window.location.href = "admin.html";
+    } catch (err) {
+      adminFeedback.textContent = err.message || "Unable to reach admin server.";
+      adminFeedback.className = "form-feedback is-error";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
   });
 }
 
@@ -600,17 +644,16 @@ if (detailSearchForm && detailSearchInput && wpProductList) {
   });
 }
 
-// Services Page: Book Service buttons pre-fill the inquiry modal
-const bookServiceBtns = document.querySelectorAll(".btn-book-service");
-bookServiceBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const serviceName = btn.dataset.service || "RO Service";
-    const inquiryMessageInput = document.getElementById("inquiryMessage");
-    if (inquiryMessageInput) {
-      inquiryMessageInput.value = `Hello Balaji Water Purifiers, I would like to book: ${serviceName}.`;
-    }
-    openModal();
-  });
+// Services Page: Book Service buttons pre-fill the inquiry modal (delegated for live MongoDB cards)
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest(".btn-book-service");
+  if (!btn) return;
+  const serviceName = btn.dataset.service || "RO Service";
+  const inquiryMessageInput = document.getElementById("inquiryMessage");
+  if (inquiryMessageInput) {
+    inquiryMessageInput.value = `Hello Balaji Water Purifiers, I would like to book: ${serviceName}.`;
+  }
+  openModal();
 });
 
 // Services Page: View Details Modal
@@ -664,6 +707,7 @@ function applyServiceFilters() {
     svcEmptyState.hidden = visibleCount > 0;
   }
 }
+window.balajiApplyServiceFilters = applyServiceFilters;
 
 svcFilterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -744,6 +788,7 @@ if (serviceSearchForm && serviceSearchInput) {
   const qvCloseBtn = overlay.querySelector("#qvCloseBtn");
   const qvImg = overlay.querySelector("#qvImg");
   const qvBrand = overlay.querySelector("#qvBrand");
+  const qvStatus = overlay.querySelector("#qvStatus");
   const qvStatusText = overlay.querySelector("#qvStatusText");
   const qvTitle = overlay.querySelector("#qvTitle");
   const qvPrice = overlay.querySelector("#qvPrice");
@@ -761,7 +806,11 @@ if (serviceSearchForm && serviceSearchInput) {
     qvImageStage.classList.toggle("is-contain", Boolean(isContain));
     qvCategory.textContent = t(category || "Water Purifiers");
     qvBrand.textContent = t("BALAJI WATER PURIFIERS");
-    qvStatusText.textContent = t(status || "In Stock");
+    const resolvedStatus = status || "In Stock";
+    qvStatusText.textContent = t(resolvedStatus);
+    if (qvStatus) {
+      qvStatus.classList.toggle("is-out", /out of stock/i.test(resolvedStatus));
+    }
     qvTitle.textContent = t(title || "");
     qvPrice.textContent = t(price || "");
     qvSubNote.textContent = subNote ? t(subNote) : "";
@@ -848,7 +897,7 @@ if (serviceSearchForm && serviceSearchInput) {
         category: catLabel,
         title: prodCard.dataset.product || "",
         price: prodCard.dataset.price || "",
-        status: "In Stock",
+        status: prodCard.dataset.stock === "false" ? "Out of Stock" : "In Stock",
         subNote: "",
         isContain: true,
       });
@@ -867,7 +916,7 @@ if (serviceSearchForm && serviceSearchInput) {
         category: getPageCategoryName(),
         title: detailCard.dataset.product || "",
         price: detailCard.dataset.price || "",
-        status: "In Stock",
+        status: detailCard.dataset.stock === "false" ? "Out of Stock" : "In Stock",
         subNote: "",
         isContain: true,
       });

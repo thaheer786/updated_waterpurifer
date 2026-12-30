@@ -3147,6 +3147,86 @@ html[lang="te"] .category-label {
   white-space: nowrap;
 }
 
+.qv-status-pill.is-out {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Live MongoDB Sync Stock Badges on Cards */
+.live-stock-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background-color: #dcfce7;
+  color: #047857;
+  border: 1px solid #bbf7d0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.live-stock-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.live-stock-badge.is-out {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.product-image-wrap {
+  position: relative;
+}
+
+.wp-stock-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background-color: #dcfce7;
+  color: #047857;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.wp-stock-inline::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.wp-stock-inline.is-out {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.live-empty-msg {
+  padding: 36px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 15px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
 .qv-status-dot {
   width: 7px;
   height: 7px;

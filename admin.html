@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Balaji Water Purifiers</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='700' fill='white'%3EB%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css?v=20261238" />
+</head>
+<body>
+  <!-- ========== Login View (Shown when unauthenticated) ========== -->
+  <div class="admin-login-screen" id="loginScreen" hidden>
+    <div class="admin-login-card">
+      <div class="login-brand">
+        <span class="brand-drop-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M12 2.6S5.5 10.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.6 12 2.6z" />
+          </svg>
+        </span>
+        <div>
+          <h1>Balaji Water Purifiers</h1>
+          <p>Admin Portal Sign In</p>
+        </div>
+      </div>
+
+      <form id="pageLoginForm" class="admin-form" novalidate>
+        <div class="field-group">
+          <label for="pageLoginUser">Username</label>
+          <input type="text" id="pageLoginUser" placeholder="Balaji" autocomplete="username" required />
+        </div>
+        <div class="field-group">
+          <label for="pageLoginPass">Password</label>
+          <input type="password" id="pageLoginPass" placeholder="Enter password" autocomplete="current-password" required />
+        </div>
+        <p class="form-msg" id="pageLoginMsg" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-primary btn-full" id="pageLoginBtn">Sign In to Dashboard</button>
+      </form>
+
+      <a href="index.html" class="login-back-link">&larr; Back to Live Store</a>
+    </div>
+  </div>
+
+  <!-- ========== Admin App Shell (Matches Reference Images 3, 4, 5) ========== -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <!-- Left Dark Navy Sidebar -->
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-brand">
+        <span class="brand-drop-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 2.6S5.5 10.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.6 12 2.6z" />
+          </svg>
+        </span>
+        <div class="sidebar-brand-text">
+          <strong>Balaji Water Purifiers</strong>
+          <span>Admin Dashboard</span>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-section-label">PURIFIER PORTAL</span>
+        <button type="button" class="sidebar-link is-active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard Overview</span>
+        </button>
+        <button type="button" class="sidebar-link" data-view="products">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+          <span>Purifier Inventory</span>
+        </button>
+        <button type="button" class="sidebar-link" data-view="services">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+          <span>Services Inventory</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-section-label">PUBLIC WEBSITE</span>
+        <a href="index.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>View Live Store</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout Admin Session</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="admin-main">
+      <!-- ===== VIEW 1: Store Dashboard Overview (Image 3) ===== -->
+      <section class="admin-view" id="view-dashboard">
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">
+              Store Dashboard
+              <svg class="title-sparkle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z" />
+                <path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15z" />
+              </svg>
+            </h1>
+            <p class="view-subtitle">Balaji Water Purifiers &bull; Live Store Management &amp; Catalog Metrics</p>
+          </div>
+          <button type="button" class="btn-outline" id="refreshMetricsBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            <span>Refresh Metrics</span>
+          </button>
+        </header>
+
+        <!-- Product Metrics -->
+        <div class="metrics-section-head">
+          <h2 class="metrics-heading">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 2.6S5.5 10.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.6 12 2.6z" />
+            </svg>
+            <span>Product Metrics</span>
+          </h2>
+          <span class="metrics-badge" id="badgeModelsListed">0 Models Listed</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-blue">TOTAL PURIFIER MODELS</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.6S5.5 10.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.6 12 2.6z" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiTotalProducts">0</strong>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-green">IN STOCK MODELS</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiInStock">0</strong>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-red">OUT OF STOCK</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="15" y1="9" x2="9" y2="15" />
+                  <line x1="9" y1="9" x2="15" y2="15" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiOutOfStock">0</strong>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-amber">PURIFIER CATEGORIES</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiCategories">0</strong>
+          </div>
+        </div>
+
+        <!-- Service Metrics -->
+        <div class="metrics-section-head">
+          <h2 class="metrics-heading">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+            <span>Service Metrics</span>
+          </h2>
+          <span class="metrics-badge" id="badgeActiveServices">0 Active Services</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-blue">TOTAL ACTIVE SERVICES</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiTotalServices">0</strong>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-green">DOORSTEP AMC &amp; REPAIRS</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiAmcRepairs">0</strong>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-amber">INSTALLATION OFFERS</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="5" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiInstallations">0</strong>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label kpi-indigo">SPARES &amp; TESTING</span>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 15" />
+                </svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="kpiSparesTesting">0</strong>
+          </div>
+        </div>
+
+        <!-- Activity Logs -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 class="metrics-heading">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+              <span>Recent Inventory &amp; Store Activity Logs</span>
+            </h2>
+          </div>
+          <ul class="activity-list" id="activityLogsList"></ul>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 2: Purifier Inventory (Image 4) ===== -->
+      <section class="admin-view" id="view-products" hidden>
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">
+              Purifier Inventory
+              <svg class="title-sparkle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2.6S5.5 10.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.6 12 2.6z" />
+              </svg>
+            </h1>
+            <p class="view-subtitle">View and manage all listed water purifier models, spare parts, price tags, and availability statuses.</p>
+          </div>
+          <button type="button" class="btn-primary-pill" id="openAddProductTopBtn">+ Add New Purifier</button>
+        </header>
+
+        <div class="panel-card table-panel">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input type="search" id="productSearchInput" placeholder="Search purifier inventory..." />
+            </div>
+            <div class="toolbar-right">
+              <select id="stockFilterSelect" aria-label="Filter by stock status">
+                <option value="all">All Stock Statuses</option>
+                <option value="in-stock">In Stock</option>
+                <option value="out-of-stock">Out of Stock</option>
+              </select>
+              <button type="button" class="btn-primary-pill" id="openAddProductBtn">+ Add Purifier</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>PURIFIER DETAILS</th>
+                  <th>CATEGORY</th>
+                  <th>MODEL</th>
+                  <th>PRICE</th>
+                  <th>STOCK STATUS TOGGLE</th>
+                  <th class="th-actions">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 3: Services Inventory (Image 5) ===== -->
+      <section class="admin-view" id="view-services" hidden>
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">
+              Services Inventory
+              <svg class="title-sparkle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </h1>
+            <p class="view-subtitle">Manage store specialization services offered at Balaji Water Purifiers (Installation, AMC Plans, Repair, Filters, TDS Testing, Commercial RO).</p>
+          </div>
+        </header>
+
+        <div class="panel-card table-panel">
+          <div class="svc-panel-head">
+            <div class="svc-panel-title-wrap">
+              <span class="svc-sparkle-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="servicesPanelHeading">Services Inventory (0)</h2>
+                <p>Add, edit, or delete store specialization services shown on the live website.</p>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="btn-icon-square" id="refreshServicesBtn" aria-label="Refresh services">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+              </button>
+              <button type="button" class="btn-primary-pill" id="openAddServiceBtn">+ Add Service</button>
+            </div>
+          </div>
+
+          <div class="table-toolbar svc-search-bar">
+            <div class="search-box search-box-full">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input type="search" id="serviceSearchInput" placeholder="Search services by title, badge, or description..." />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SERVICE</th>
+                  <th>BADGE TAG</th>
+                  <th>DESCRIPTION</th>
+                  <th class="th-actions">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="servicesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========== Add / Edit Product Modal ========== -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-head">
+        <h2 id="productModalTitle">Add Purifier</h2>
+        <button type="button" class="modal-x" data-close="productModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="prodId" />
+        <div class="field-group">
+          <label for="prodName">Purifier Name</label>
+          <input type="text" id="prodName" placeholder="e.g. 100 LPH Commercial RO System" required />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="prodCategory">Category</label>
+            <select id="prodCategory">
+              <option value="Water Purifiers">Water Purifiers</option>
+              <option value="Domestic">Domestic</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Spare Parts">Spare Parts</option>
+              <option value="Softeners">Softeners</option>
+              <option value="Industrial">Industrial</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="prodModel">Model</label>
+            <input type="text" id="prodModel" placeholder="e.g. Commercial 100" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="prodPrice">Price (₹)</label>
+            <input type="number" id="prodPrice" min="0" placeholder="65000" required />
+          </div>
+          <div class="field-group">
+            <label for="prodStock">Stock Status</label>
+            <select id="prodStock">
+              <option value="true">In Stock</option>
+              <option value="false">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="prodImage">Image Asset</label>
+          <select id="prodImage">
+            <option value="assets/cat-commercial-ro.jpg">Commercial RO System</option>
+            <option value="assets/cat-ro-purifier.jpg">RO Water Purifier</option>
+            <option value="assets/cat-ro-plant.jpg">RO Plant Skid</option>
+            <option value="assets/cat-purification-plant.jpg">Purification Plant</option>
+            <option value="assets/prod-black-commercial-ro.jpg">Black Cabinet Commercial RO</option>
+            <option value="assets/cat-domestic-components.jpg">Domestic RO Membrane</option>
+            <option value="assets/cat-spare-parts.jpg">Mineral Cartridge &amp; Box</option>
+            <option value="assets/prod-inline-sediment.jpg">Inline Sediment Filter</option>
+            <option value="assets/prod-gold-membrane.jpg">Gold RO Membrane</option>
+            <option value="assets/prod-orange-membrane.jpg">Orange RO Membrane</option>
+            <option value="assets/cat-filters.jpg">Filter Cartridges Set</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="prodDesc">Description</label>
+          <textarea id="prodDesc" rows="2" placeholder="Short purifier highlights..."></textarea>
+        </div>
+        <p class="form-msg" id="prodFormMsg"></p>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" data-close="productModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Purifier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== Add / Edit Service Modal ========== -->
+  <div class="modal-backdrop" id="serviceModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+      <div class="modal-head">
+        <h2 id="serviceModalTitle">Add Service</h2>
+        <button type="button" class="modal-x" data-close="serviceModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="serviceForm" class="admin-form">
+        <input type="hidden" id="svcId" />
+        <div class="field-group">
+          <label for="svcTitle">Service Title</label>
+          <input type="text" id="svcTitle" placeholder="e.g. RO Installation Service" required />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="svcBadge">Badge Tag</label>
+            <input type="text" id="svcBadge" placeholder="e.g. Installation" required />
+          </div>
+          <div class="field-group">
+            <label for="svcPrice">Estimated Price</label>
+            <input type="text" id="svcPrice" placeholder="e.g. Free Service" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="svcImage">Image Asset</label>
+          <select id="svcImage">
+            <option value="assets/svc-ro-installation.jpg">RO Installation Poster</option>
+            <option value="assets/svc-ro-repair.jpg">RO Repair &amp; Services Poster</option>
+            <option value="assets/svc-spun-filter.jpg">RO Spun Filter Change Poster</option>
+            <option value="assets/svc-ro-maintenance.jpg">RO Maintenance / AMC Poster</option>
+            <option value="assets/cat-ro-purifier.jpg">Water TDS Testing Unit</option>
+            <option value="assets/cat-ro-plant.jpg">Commercial Plant Servicing</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="svcDesc">Description</label>
+          <textarea id="svcDesc" rows="3" placeholder="Brief description of what is included..."></textarea>
+        </div>
+        <p class="form-msg" id="svcFormMsg"></p>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" data-close="serviceModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js?v=20261238"></script>
+</body>
+</html>
