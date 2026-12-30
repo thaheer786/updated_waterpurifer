@@ -2922,6 +2922,252 @@ html[lang="te"] .category-label {
   flex-shrink: 0;
 }
 
+/* ========== Quick-View Product / Service Popup Modal ========== */
+.qv-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 37, 64, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 1200;
+  animation: qvFadeIn 0.16s ease;
+}
+
+.qv-overlay[hidden] {
+  display: none;
+}
+
+@keyframes qvFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.qv-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(5, 24, 66, 0.34);
+  animation: qvPopIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes qvPopIn {
+  from { transform: scale(0.94) translateY(10px); opacity: 0.6; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.qv-image-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  background-color: #f8fbff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.qv-image-stage.is-contain {
+  background-color: #ffffff;
+  padding: 24px;
+}
+
+.qv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qv-image-stage.is-contain .qv-img {
+  object-fit: contain;
+}
+
+.qv-category-pill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #0b2545;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.26);
+  z-index: 2;
+}
+
+.qv-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  z-index: 2;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.qv-close-btn:hover {
+  background-color: #f1f5f9;
+  transform: scale(1.06);
+}
+
+.qv-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qv-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qv-brand {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #0284c7;
+  text-transform: uppercase;
+}
+
+.qv-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.qv-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.qv-title {
+  margin: 2px 0 0;
+  font-size: 18.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0f172a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.qv-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.qv-price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0052cc;
+  letter-spacing: -0.015em;
+}
+
+.qv-sub-note {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.qv-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qv-btn-best-price {
+  flex: 1 1 auto;
+  height: 50px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.qv-btn-best-price:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.34);
+}
+
+.qv-btn-call {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #0b2545;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(11, 37, 69, 0.24);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.qv-btn-call:hover {
+  background-color: #0052cc;
+  transform: translateY(-1px);
+}
+
+/* Pointer cue on clickable product & service cards */
+.product-card,
+.wp-main-img-box,
+.wp-card-title,
+.svc-photo-wrap,
+.svc-photo-title {
+  cursor: pointer;
+}
+
 /* ========== Inquiry Modal ========== */
 .modal-overlay {
   position: fixed;

@@ -633,28 +633,7 @@ function closeSvcDetailsModal() {
 
 document.querySelectorAll(".svc-btn-details").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const card = btn.closest(".svc-photo-card");
-    if (!card || !serviceDetailsModal) return;
-    const t = (str) => (window.balajiI18n ? window.balajiI18n.t(str) : str);
-    activeDetailServiceName = card.dataset.service || "RO Service";
-    if (svcDetailsTitle) svcDetailsTitle.textContent = t(activeDetailServiceName);
-    if (svcDetailsTag) svcDetailsTag.textContent = t(card.dataset.category || "Service");
-    if (svcDetailsPrice) {
-      const priceVal = card.dataset.price || "Free Service";
-      svcDetailsPrice.textContent = `${t("Estimated Price:")} ${t(priceVal)}`;
-    }
-    if (svcDetailsDesc) svcDetailsDesc.textContent = t(card.dataset.details || "");
-    if (svcDetailsList) {
-      svcDetailsList.innerHTML = "";
-      const bullets = (card.dataset.bullets || "").split("|").filter(Boolean);
-      bullets.forEach((text) => {
-        const li = document.createElement("li");
-        li.textContent = t(text);
-        svcDetailsList.appendChild(li);
-      });
-    }
-    serviceDetailsModal.hidden = false;
-    serviceDetailsModal.setAttribute("aria-hidden", "false");
+    // Handled by the global Quick-View popup card below so only one crisp modal opens
   });
 });
 
@@ -705,6 +684,196 @@ if (serviceSearchForm && serviceSearchInput) {
   });
   serviceSearchInput.addEventListener("input", applyServiceFilters);
 }
+
+// Global Quick-View Popup Card (works across products, catalog items, detail cards & services)
+(function initQuickViewPopup() {
+  const PHONE_NUM = "918121267508";
+  const PHONE_HREF = "tel:+918121267508";
+
+  const overlay = document.createElement("div");
+  overlay.className = "qv-overlay";
+  overlay.id = "quickViewModal";
+  overlay.hidden = true;
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.innerHTML = `
+    <div class="qv-card" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <div class="qv-image-stage" id="qvImageStage">
+        <span class="qv-category-pill" id="qvCategory">Water Purifier</span>
+        <button type="button" class="qv-close-btn" id="qvCloseBtn" aria-label="Close">&times;</button>
+        <img src="" alt="" class="qv-img" id="qvImg" />
+      </div>
+      <div class="qv-body">
+        <div class="qv-meta-row">
+          <span class="qv-brand" id="qvBrand">BALAJI WATER PURIFIERS</span>
+          <span class="qv-status-pill" id="qvStatus">
+            <span class="qv-status-dot" aria-hidden="true"></span>
+            <span id="qvStatusText">In Stock</span>
+          </span>
+        </div>
+        <h3 class="qv-title" id="qvTitle"></h3>
+        <div class="qv-price-row">
+          <span class="qv-price" id="qvPrice"></span>
+          <span class="qv-sub-note" id="qvSubNote"></span>
+        </div>
+        <div class="qv-actions">
+          <a
+            href="https://wa.me/${PHONE_NUM}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="qv-btn-best-price"
+            id="qvBestPriceBtn"
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span id="qvBestPriceLabel">Get Best Price</span>
+          </a>
+          <a href="${PHONE_HREF}" class="qv-btn-call" aria-label="Call +91 81212 67508">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const qvImageStage = overlay.querySelector("#qvImageStage");
+  const qvCategory = overlay.querySelector("#qvCategory");
+  const qvCloseBtn = overlay.querySelector("#qvCloseBtn");
+  const qvImg = overlay.querySelector("#qvImg");
+  const qvBrand = overlay.querySelector("#qvBrand");
+  const qvStatusText = overlay.querySelector("#qvStatusText");
+  const qvTitle = overlay.querySelector("#qvTitle");
+  const qvPrice = overlay.querySelector("#qvPrice");
+  const qvSubNote = overlay.querySelector("#qvSubNote");
+  const qvBestPriceBtn = overlay.querySelector("#qvBestPriceBtn");
+  const qvBestPriceLabel = overlay.querySelector("#qvBestPriceLabel");
+
+  function t(str) {
+    return window.balajiI18n ? window.balajiI18n.t(str) : str;
+  }
+
+  function openQuickView({ imgSrc, imgAlt, category, title, price, status, subNote, isContain }) {
+    qvImg.src = imgSrc || "";
+    qvImg.alt = imgAlt || title || "";
+    qvImageStage.classList.toggle("is-contain", Boolean(isContain));
+    qvCategory.textContent = t(category || "Water Purifiers");
+    qvBrand.textContent = t("BALAJI WATER PURIFIERS");
+    qvStatusText.textContent = t(status || "In Stock");
+    qvTitle.textContent = t(title || "");
+    qvPrice.textContent = t(price || "");
+    qvSubNote.textContent = subNote ? t(subNote) : "";
+    qvBestPriceLabel.textContent = t("Get Best Price");
+
+    const waText = encodeURIComponent(
+      `Hello Balaji Water Purifiers, I would like the best price for: ${title}${price ? " (" + price + ")" : ""}.`
+    );
+    qvBestPriceBtn.href = `https://wa.me/${PHONE_NUM}?text=${waText}`;
+
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    qvCloseBtn.focus();
+  }
+
+  function closeQuickView() {
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  qvCloseBtn.addEventListener("click", closeQuickView);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) closeQuickView();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !overlay.hidden) closeQuickView();
+  });
+
+  function getPageCategoryName() {
+    const crumb = document.querySelector(".wp-breadcrumb-current");
+    if (crumb && crumb.textContent.trim()) return crumb.textContent.trim();
+    return "Water Purifiers";
+  }
+
+  document.addEventListener("click", (event) => {
+    // Do not intercept direct button/link clicks inside cards (Get Quote, Book Now, Callback, Thumbnails, etc.)
+    if (event.target.closest("a, input, textarea, select")) return;
+
+    // 1. Service Photo Cards (clicking image, title, card body, or View Details opens Quick View)
+    const svcCard = event.target.closest(".svc-photo-card");
+    if (svcCard) {
+      if (event.target.closest(".svc-book-pill-inline")) return;
+      const img = svcCard.querySelector(".svc-photo-wrap img");
+      const isContain = svcCard.querySelector(".svc-photo-contain") !== null;
+      openQuickView({
+        imgSrc: img ? img.getAttribute("src") : "",
+        imgAlt: img ? img.alt : "",
+        category: svcCard.dataset.category || "Services",
+        title: svcCard.dataset.service || "",
+        price: svcCard.dataset.price || "Free Service",
+        status: "Available",
+        subNote: "",
+        isContain,
+      });
+      return;
+    }
+
+    // Ignore clicks on other buttons inside product cards
+    if (event.target.closest("button")) return;
+
+    // 2. Home / Catalog Product Cards (.product-card)
+    const prodCard = event.target.closest(".product-card");
+    if (prodCard) {
+      if (typeof dragMoved !== "undefined" && dragMoved) {
+        dragMoved = false;
+        return;
+      }
+      const img = prodCard.querySelector(".product-image-wrap img");
+      const groupTitleEl = prodCard.closest(".catalog-group")?.querySelector(".catalog-group-title");
+      const catLabel =
+        (groupTitleEl && groupTitleEl.textContent.trim()) ||
+        (prodCard.dataset.category === "filters"
+          ? "Spare Parts"
+          : prodCard.dataset.category === "domestic-ro-components"
+          ? "Domestic"
+          : prodCard.dataset.category === "commercial-ro"
+          ? "Commercial"
+          : "Water Purifiers");
+      openQuickView({
+        imgSrc: img ? img.getAttribute("src") : "",
+        imgAlt: img ? img.alt : "",
+        category: catLabel,
+        title: prodCard.dataset.product || "",
+        price: prodCard.dataset.price || "",
+        status: "In Stock",
+        subNote: "",
+        isContain: true,
+      });
+      return;
+    }
+
+    // 3. Detailed Category Page Cards (.wp-detail-card — clicking photo stage or title)
+    const detailTrigger = event.target.closest(".wp-main-img-box, .wp-card-title");
+    if (detailTrigger) {
+      const detailCard = detailTrigger.closest(".wp-detail-card");
+      if (!detailCard) return;
+      const img = detailCard.querySelector(".wp-main-img");
+      openQuickView({
+        imgSrc: img ? img.getAttribute("src") : "",
+        imgAlt: img ? img.alt : "",
+        category: getPageCategoryName(),
+        title: detailCard.dataset.product || "",
+        price: detailCard.dataset.price || "",
+        status: "In Stock",
+        subNote: "",
+        isContain: true,
+      });
+    }
+  });
+})();
 
 if (closeSvcDetailsModalBtn) {
   closeSvcDetailsModalBtn.addEventListener("click", closeSvcDetailsModal);
