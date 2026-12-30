@@ -68,11 +68,52 @@ html[lang="te"] .category-label {
 .header-container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 18px 28px;
+  padding: 16px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+}
+
+/* Center Header Badges (1 Hour Delivery + 24x7 WhatsApp) */
+.header-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.header-badge-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 1;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.header-badge-link:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 6px 12px rgba(10, 37, 64, 0.16));
+}
+
+.header-badge-delivery {
+  height: 62px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.header-badge-whatsapp {
+  height: 58px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 /* Left side: Logo + Info */
@@ -2725,6 +2766,47 @@ html[lang="te"] .category-label {
   white-space: nowrap;
 }
 
+.svc-status-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #047857;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.svc-btn-book-bottom {
+  width: auto;
+  height: auto;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  background-color: #059669;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.24);
+  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.svc-btn-book-bottom:hover {
+  background-color: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.34);
+}
+
 .svc-btn-details {
   display: inline-flex;
   align-items: center;
@@ -3326,6 +3408,21 @@ html[lang="te"] .category-label {
     flex-wrap: wrap;
   }
 
+  .header-badges {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding: 0;
+  }
+
+  .header-badge-delivery {
+    height: 54px;
+  }
+
+  .header-badge-whatsapp {
+    height: 50px;
+  }
+
   .nav-container {
     flex-wrap: wrap;
     padding: 10px 20px;
@@ -3687,6 +3784,14 @@ html[lang="te"] .category-label {
 
   .company-brand {
     align-items: flex-start;
+  }
+
+  .header-badge-delivery {
+    height: 46px;
+  }
+
+  .header-badge-whatsapp {
+    height: 42px;
   }
 
   .company-name {

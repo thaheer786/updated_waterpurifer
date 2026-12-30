@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261235" />
+  <link rel="stylesheet" href="styles.css?v=20261237" />
 </head>
 <body class="detail-page-body">
   <!-- ========== Header ========== -->
@@ -67,6 +67,16 @@
             </li>
           </ul>
         </div>
+      </div>
+
+      <!-- Center: Delivery & 24x7 WhatsApp Badges -->
+      <div class="header-badges" aria-label="Delivery and support highlights">
+        <span class="header-badge-link">
+          <img src="assets/badge-guntur-delivery.png" alt="Guntur City 1 Hour Door Delivery Available" class="header-badge-delivery" />
+        </span>
+        <a href="https://wa.me/918121267508" target="_blank" rel="noopener noreferrer" class="header-badge-link" aria-label="24x7 WhatsApp Assistance">
+          <img src="assets/badge-whatsapp-24x7.png" alt="24x7 WhatsApp Assistance" class="header-badge-whatsapp" />
+        </a>
       </div>
 
       <div class="header-actions">
@@ -214,7 +224,7 @@
         <div class="svc-toolbar">
           <div>
             <h2 class="svc-featured-title">Our Doorstep Services</h2>
-            <p class="svc-featured-sub">Select a category below, or click <strong>Book Now</strong> / <strong>View Details</strong> on any service.</p>
+            <p class="svc-featured-sub">Select a category below, or click <strong>Book Now</strong> on any service.</p>
           </div>
 
           <div class="svc-filter-bar" role="tablist" aria-label="Filter services by category">
@@ -240,10 +250,10 @@
           >
             <div class="svc-card-top-bar">
               <span class="svc-photo-tag-inline">Installation</span>
-              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Installation Service">
+              <span class="svc-status-badge-top">
                 <span class="svc-book-dot" aria-hidden="true"></span>
-                <span>Book Now</span>
-              </button>
+                <span>Available</span>
+              </span>
             </div>
             <div class="svc-photo-wrap svc-photo-square">
               <img src="assets/svc-ro-installation.jpg" alt="Balaji Water Purifiers RO Installation Service" loading="lazy" />
@@ -257,12 +267,9 @@
                   <span class="svc-price-label">ESTIMATED PRICE</span>
                   <span class="svc-price-text">Free Service</span>
                 </div>
-                <button type="button" class="svc-btn-details">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>View Details</span>
+                <button type="button" class="svc-btn-book-bottom btn-book-service" data-service="RO Installation Service">
+                  <span class="svc-book-dot" aria-hidden="true"></span>
+                  <span>Book Now</span>
                 </button>
               </div>
             </div>
@@ -280,10 +287,10 @@
           >
             <div class="svc-card-top-bar">
               <span class="svc-photo-tag-inline">Repair &amp; Service</span>
-              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Repair & Services">
+              <span class="svc-status-badge-top">
                 <span class="svc-book-dot" aria-hidden="true"></span>
-                <span>Book Now</span>
-              </button>
+                <span>Available</span>
+              </span>
             </div>
             <div class="svc-photo-wrap svc-photo-square">
               <img src="assets/svc-ro-repair.jpg" alt="Balaji Water Purifiers RO Repair and Services" loading="lazy" />
@@ -297,12 +304,9 @@
                   <span class="svc-price-label">STARTING AT</span>
                   <span class="svc-price-text">₹ 350/visit</span>
                 </div>
-                <button type="button" class="svc-btn-details">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>View Details</span>
+                <button type="button" class="svc-btn-book-bottom btn-book-service" data-service="RO Repair & Services">
+                  <span class="svc-book-dot" aria-hidden="true"></span>
+                  <span>Book Now</span>
                 </button>
               </div>
             </div>
@@ -320,10 +324,10 @@
           >
             <div class="svc-card-top-bar">
               <span class="svc-photo-tag-inline">Genuine Spares</span>
-              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Spun Filter Change Service">
+              <span class="svc-status-badge-top">
                 <span class="svc-book-dot" aria-hidden="true"></span>
-                <span>Book Now</span>
-              </button>
+                <span>Available</span>
+              </span>
             </div>
             <div class="svc-photo-wrap svc-photo-square">
               <img src="assets/svc-spun-filter.jpg" alt="Balaji Water Purifiers RO Spun Filter Outside Change Service" loading="lazy" />
@@ -337,12 +341,9 @@
                   <span class="svc-price-label">STARTING AT</span>
                   <span class="svc-price-text">₹ 450/part</span>
                 </div>
-                <button type="button" class="svc-btn-details">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>View Details</span>
+                <button type="button" class="svc-btn-book-bottom btn-book-service" data-service="RO Spun Filter Change Service">
+                  <span class="svc-book-dot" aria-hidden="true"></span>
+                  <span>Book Now</span>
                 </button>
               </div>
             </div>
@@ -360,10 +361,10 @@
           >
             <div class="svc-card-top-bar">
               <span class="svc-photo-tag-inline">Water Checkup</span>
-              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="Water TDS Testing">
+              <span class="svc-status-badge-top">
                 <span class="svc-book-dot" aria-hidden="true"></span>
-                <span>Book Now</span>
-              </button>
+                <span>Available</span>
+              </span>
             </div>
             <div class="svc-photo-wrap svc-photo-square svc-photo-contain">
               <img src="assets/cat-ro-purifier.jpg" alt="On-site Water TDS Testing" loading="lazy" />
@@ -377,12 +378,9 @@
                   <span class="svc-price-label">ESTIMATED PRICE</span>
                   <span class="svc-price-text">Free Checkup</span>
                 </div>
-                <button type="button" class="svc-btn-details">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>View Details</span>
+                <button type="button" class="svc-btn-book-bottom btn-book-service" data-service="Water TDS Testing">
+                  <span class="svc-book-dot" aria-hidden="true"></span>
+                  <span>Book Now</span>
                 </button>
               </div>
             </div>
@@ -400,10 +398,10 @@
           >
             <div class="svc-card-top-bar">
               <span class="svc-photo-tag-inline">Commercial</span>
-              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="Commercial Plant Servicing">
+              <span class="svc-status-badge-top">
                 <span class="svc-book-dot" aria-hidden="true"></span>
-                <span>Book Now</span>
-              </button>
+                <span>Available</span>
+              </span>
             </div>
             <div class="svc-photo-wrap svc-photo-square svc-photo-contain">
               <img src="assets/cat-ro-plant.jpg" alt="Commercial and Industrial RO Plant Servicing" loading="lazy" />
@@ -417,12 +415,9 @@
                   <span class="svc-price-label">ESTIMATED PRICE</span>
                   <span class="svc-price-text">Custom Quote</span>
                 </div>
-                <button type="button" class="svc-btn-details">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>View Details</span>
+                <button type="button" class="svc-btn-book-bottom btn-book-service" data-service="Commercial Plant Servicing">
+                  <span class="svc-book-dot" aria-hidden="true"></span>
+                  <span>Book Now</span>
                 </button>
               </div>
             </div>
@@ -440,10 +435,10 @@
           >
             <div class="svc-card-top-bar">
               <span class="svc-photo-tag-inline">AMC Plans</span>
-              <button type="button" class="svc-book-pill-inline btn-book-service" data-service="RO Maintenance Service">
+              <span class="svc-status-badge-top">
                 <span class="svc-book-dot" aria-hidden="true"></span>
-                <span>Book Now</span>
-              </button>
+                <span>Available</span>
+              </span>
             </div>
             <div class="svc-photo-wrap svc-photo-square">
               <img src="assets/svc-ro-maintenance.jpg" alt="Balaji Water Purifiers RO Maintenance and AMC Service" loading="lazy" />
@@ -457,12 +452,9 @@
                   <span class="svc-price-label">STARTING AT</span>
                   <span class="svc-price-text">₹ 1,999/yr</span>
                 </div>
-                <button type="button" class="svc-btn-details">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>View Details</span>
+                <button type="button" class="svc-btn-book-bottom btn-book-service" data-service="RO Maintenance Service">
+                  <span class="svc-book-dot" aria-hidden="true"></span>
+                  <span>Book Now</span>
                 </button>
               </div>
             </div>
@@ -708,6 +700,6 @@
   </div>
 
   <script src="i18n.js?v=20261235"></script>
-  <script src="script.js?v=20261235"></script>
+  <script src="script.js?v=20261236"></script>
 </body>
 </html>

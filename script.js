@@ -805,7 +805,7 @@ if (serviceSearchForm && serviceSearchInput) {
     // 1. Service Photo Cards (clicking image, title, card body, or View Details opens Quick View)
     const svcCard = event.target.closest(".svc-photo-card");
     if (svcCard) {
-      if (event.target.closest(".svc-book-pill-inline")) return;
+      if (event.target.closest(".svc-book-pill-inline, .svc-btn-book-bottom")) return;
       const img = svcCard.querySelector(".svc-photo-wrap img");
       const isContain = svcCard.querySelector(".svc-photo-contain") !== null;
       openQuickView({
